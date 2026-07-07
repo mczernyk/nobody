@@ -6,7 +6,7 @@ import {
   SITE_NAME,
   SITE_DESCRIPTION,
   DEFAULT_OG_IMAGE,
-  TWITTER_DOMAIN,
+  TWITTER_SITE,
 } from '../lib/siteMeta';
 
 const SiteMeta = ({
@@ -17,21 +17,25 @@ const SiteMeta = ({
   type = 'website',
 }) => {
   const url = path ? `${SITE_URL}${path}` : SITE_URL;
+  const metaDescription = description?.trim() || SITE_DESCRIPTION;
 
   return (
     <Head>
       <title>{title}</title>
-      <meta name="description" content={description} />
+      <meta name="description" content={metaDescription} />
+      <link rel="canonical" href={url} />
       <meta property="og:url" content={url} />
+      <meta property="og:site_name" content={SITE_NAME} />
       <meta property="og:type" content={type} />
       <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
+      <meta property="og:description" content={metaDescription} />
       <meta property="og:image" content={image} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:domain" content={TWITTER_DOMAIN} />
-      <meta name="twitter:url" content={url} />
+      <meta name="twitter:site" content={TWITTER_SITE} />
       <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
+      <meta name="twitter:description" content={metaDescription} />
       <meta name="twitter:image" content={image} />
     </Head>
   );

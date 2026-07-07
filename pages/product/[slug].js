@@ -1696,6 +1696,7 @@ const ProductDetails = ({ product, products }) => {
         description={shareDescription}
         path={slug ? `/product/${slug}` : ''}
         image={shareImage}
+        type="product"
       />
       <div className="product-detail-container">
         {image && (<div>
