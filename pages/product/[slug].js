@@ -4,10 +4,10 @@ import Link from 'next/link';
 import { AiOutlineMinus, AiOutlinePlus, AiFillFrown, AiFillMeh, AiFillSmile,AiOutlineGlobal, AiOutlineDollar } from 'react-icons/ai';
 
 import { client, urlFor } from '../../lib/client';
-import { Product, NFTContainer, NFTCard } from '../../components';
+import { Product, NFTContainer, NFTCard, SiteMeta } from '../../components';
 import { useStateContext } from '../../context/StateContext';
-
-import Head from 'next/head'
+import { getShareImageUrl } from '../../lib/ogImage';
+import { SITE_NAME } from '../../lib/siteMeta';
 
 const ProductDetails = ({ product, products }) => {
   const { image, name, details, details2, price, size, color, custom, collection } = product;
@@ -1685,29 +1685,18 @@ const ProductDetails = ({ product, products }) => {
     setShowCart(true);
   }
 
+  const slug = product.slug?.current || '';
+  const shareDescription = product.details?.trim() || `Shop ${product.name} at nobody.`;
+  const shareImage = getShareImageUrl(product.image?.[0]);
+
   return (
     <div>
-      <Head>
-        <title>nobody ~ {product.name}</title>
-        <meta name="description" content={product.details}/>
-        <meta property="image" content={product.image[0].asset._ref.replace('image-', 'https://cdn.sanity.io/images/yiekg475/production/').replace('-png', '.png').replace('-jpg', '.jpg')}/>
-
-        {/*<!-- Facebook Meta Tags -->*/}
-        <meta property="og:url" content={`https://www.nobody.clothing/product/${product.slug}`}/>
-        <meta property="og:type" content="website"/>
-        <meta property="og:title" content={product.name}/>
-        <meta property="og:description" content={product.details}/>
-        <meta property="og:image" content={product.image[0].asset._ref.replace('image-', 'https://cdn.sanity.io/images/yiekg475/production/').replace('-png', '.png').replace('-jpg', '.jpg')}/>
-
-        {/*<!-- Twitter Meta Tags -->*/}
-        <meta name="twitter:card" content="summary_large_image"/>
-        <meta property="twitter:domain" content="nobody.clothing"/>
-        <meta property="twitter:url" content={`https://www.nobody.clothing/product/${product.slug}`}/>
-        <meta name="twitter:title" content={product.name}/>
-        <meta name="twitter:description" content={product.details}/>
-        <meta name="twitter:image" content={product.image[0].asset._ref.replace('image-', 'https://cdn.sanity.io/images/yiekg475/production/').replace('-png', '.png').replace('-jpg', '.jpg')}/>
-
-      </Head>
+      <SiteMeta
+        title={`${SITE_NAME} ~ ${product.name}`}
+        description={shareDescription}
+        path={slug ? `/product/${slug}` : ''}
+        image={shareImage}
+      />
       <div className="product-detail-container">
         {image && (<div>
           <div className="image-container">

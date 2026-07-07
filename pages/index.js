@@ -1,38 +1,17 @@
 import React from 'react'
 
-import Head from 'next/head'
 import Image from 'next/image'
 import styles from '../styles/Home.module.css'
 
 
 import { client } from '../lib/client'
 
-import {Product, FooterBanner, HeroBanner, Header} from '../components'
+import {Product, FooterBanner, HeroBanner, Header, SiteMeta} from '../components'
 
 
 const Home = ({ products, bannerData }) => (
   <div>
-    <Head>
-      <title>nobody</title>
-      <meta name="description" content="♡ nobody loves you ♡"/>
-      <meta property="image" content="/nbCircleBlack.png"/>
-
-      {/*<!-- Facebook Meta Tags -->*/}
-      <meta property="og:url" content="https://www.nobody.clothing/"/>
-      <meta property="og:type" content="website"/>
-      <meta property="og:title" content="nobody"/>
-      <meta property="og:description" content="♡ nobody loves you ♡"/>
-      <meta property="og:image" content="/nbCircleBlack.png"/>
-
-      {/*<!-- Twitter Meta Tags -->*/}
-      <meta name="twitter:card" content="summary_large_image"/>
-      <meta property="twitter:domain" content="nobody.clothing"/>
-      <meta property="twitter:url" content="https://www.nobody.clothing"/>
-      <meta name="twitter:title" content="nobody"/>
-      <meta name="twitter:description" content="♡ nobody loves you ♡"/>
-      <meta name="twitter:image" content="/nbCircleBlack.png"/>
-
-    </Head>
+    <SiteMeta />
     <Header />
 
     <div className='products-collection-container'  id="nobody">
