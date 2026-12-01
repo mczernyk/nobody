@@ -2,12 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { IoMusicalNotes } from 'react-icons/io5';
 
 import {
+  armLoopAutoStart,
   getLoopEnabled,
   initLoop,
-  isLoopPlaying,
   preloadLoop,
+  setLoopEnabled,
   subscribeLoop,
-  toggleLoop,
 } from '../lib/loop';
 
 const LoopToggle = () => {
@@ -16,17 +16,24 @@ const LoopToggle = () => {
   useEffect(() => {
     initLoop();
     preloadLoop();
-    setActive(getLoopEnabled() && isLoopPlaying());
+    armLoopAutoStart();
+    // Red/grey follows the user's on/off preference (not transient play state).
+    setActive(getLoopEnabled());
 
     const update = () => {
-      setActive(getLoopEnabled() && isLoopPlaying());
+      setActive(getLoopEnabled());
     };
 
     return subscribeLoop(update);
   }, []);
 
-  const handleToggle = () => {
-    toggleLoop();
+  const handleToggle = (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    const next = !getLoopEnabled();
+    // Optimistic UI so mobile sticky-hover can't mask the pressed state.
+    setActive(next);
+    setLoopEnabled(next);
   };
 
   return (

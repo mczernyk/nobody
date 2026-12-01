@@ -92,11 +92,14 @@ width: 100%
   display: flex;
   align-items: center;
   transition: transform 0.4s ease, color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.loop-toggle:hover {
-  transform: scale(1.1, 1.1);
-  color: #f02d34;
+@media (hover: hover) and (pointer: fine) {
+  .loop-toggle:hover {
+    transform: scale(1.1, 1.1);
+    color: #f02d34;
+  }
 }
 
 .loop-toggle[aria-pressed="true"] {
